@@ -35,4 +35,5 @@ jobs:
           CCLI_URL: ${{ secrets.CCLI_URL }}
       - name: Push change into branch
         run: |
+          mkdir -p "./Complete slides"        
           python ./Scripts/pptx_branch_create.py
