@@ -105,10 +105,14 @@ def main():
             # An error sometimes occurs (I have no idea why) when the image cannot be found. 
             # In this case just create a simple text slide without the image
             print("Warning: Could not find communion image, continuing without image")
-            # complete_ppt = create_title_slide('Holy Communion', '', complete_ppt, used_font['title'])
+            complete_ppt = create_title_slide('Holy Communion', '', complete_ppt, used_font['title'])
 
-    # Bible passage slide/s
-    complete_ppt = add_title_with_image_on_right(complete_ppt, 'Bible reading', 'Bible', used_font['title'] - 10)
+    # Bible passage slide/s - with added safety
+    if os.path.exists(f'{scripts_folder}/../Images/Bible/'):
+        complete_ppt = add_title_with_image_on_right(complete_ppt, "Please keep all phones on silent", 'Phone', used_font['title'] - 10)
+    else:
+        print("Warning: Could not find bible image, continuing without image")
+        complete_ppt = create_title_slide('Bible Reading', '', complete_ppt, used_font['title'])
 
     # Get Bible passage text
     verse_references = []
@@ -142,11 +146,6 @@ def main():
     # Prayer points slide (identical to announcements)
     complete_ppt = create_title_slide('Prayer points', '', complete_ppt, used_font['title'])
 
-    # Mingle time slide
-    if os.path.exists(f'{scripts_folder}/../Images/Mingle/'):
-        complete_ppt = add_title_with_image_on_right(complete_ppt, 'Mingle time!', 'Mingle', used_font['title'] - 10)
-    else:
-        complete_ppt = create_title_slide('Mingle time!', '', complete_ppt, used_font['title'])
 
     # Blindly overwrite file, may need to check if this has the potential to corrupt a file
     if os.path.exists(powerpoint_path):

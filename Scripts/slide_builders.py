@@ -407,7 +407,11 @@ def create_starting_slides(prs: Presentation, title_size: int, left_text_size: i
     create_title_slide('BCCC english service', '', prs, title_size)
 
     # Please be quiet slide
-    add_title_with_image_on_right(prs, "Please keep all phones on silent", 'Phone', left_text_size)
+
+    if os.path.exists(f'{scripts_folder}/../Images/Phone/'):
+        add_title_with_image_on_right(prs, "Please keep all phones on silent", 'Phone', left_text_size)
+    else:
+        create_title_slide("Please keep all phones on silent", '', prs, left_text_size)
     
     # Worship slide
     # add_title_with_image_on_right(prs, 'Worship', 'Worship', left_text_size)
